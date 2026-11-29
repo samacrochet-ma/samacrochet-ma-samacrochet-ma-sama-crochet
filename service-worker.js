@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sama-crochet-v17';
+const CACHE_NAME = 'sama-crochet-v18';
 
 const CORE_ASSETS = [
   './',
