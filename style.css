@@ -859,7 +859,7 @@ tr:hover td{background:var(--blue-light);}
   .card-img-wrap img{object-fit:cover;padding:0;}
   .card-body{padding:0.65rem 0.75rem 0.85rem;display:flex;flex-direction:column;flex:1;}
   .card-body h3{font-size:0.86rem;margin-bottom:3px;}
-  .card-body p{font-size:0.76rem;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .card-body p{font-size:0.76rem;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
   .card-cat{font-size:0.68rem;margin-bottom:2px;}
   .price-now{font-size:1rem;}
   .price-old{font-size:0.72rem;}
