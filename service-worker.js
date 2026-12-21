@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sama-crochet-v18';
+const CACHE_NAME = 'sama-crochet-v19';
 
 const CORE_ASSETS = [
   './',
@@ -8,7 +8,10 @@ const CORE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css',
+  ];
+  const OPTIONAL_ASSETS = [
+
+    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@400;500;600&display=swap'
 ];
 
@@ -16,7 +19,7 @@ const NETWORK_FIRST = ['index.html', 'app.js', 'style.css', 'manifest.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then(async cache => { await cache.addAll(CORE_ASSETS); await Promise.all(OPTIONAL_ASSETS.map(url => cache.add(url).catch(() => {}))); })
   );
   self.skipWaiting();
 });
@@ -24,7 +27,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('sama-crochet-') && k !== CACHE_NAME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
       .then(() => self.clients.matchAll())
       .then(clients => clients.forEach(client => client.postMessage({ type: 'SW_UPDATED' })))
